@@ -1,0 +1,18 @@
+[Unit]
+Description=DJI Osmo Pocket 3 rig status UI (Phase 8)
+After=network-online.target
+Wants=network-online.target
+# Deliberately not `After=dji-ndi-capture.service dji-gimbal-control.service`
+# — this page's whole job is reporting when those are down, so it must not
+# depend on them (see docs/ARCHITECTURE.md §5).
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/dji-pocket-3-rasp
+ExecStart=/usr/bin/python3 -m pi.status.status_server --port 8080
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

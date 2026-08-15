@@ -1,0 +1,19 @@
+[Unit]
+Description=DJI Osmo Pocket 3 UVC -> NDI capture (Phase 1-3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/dji-pocket-3-rasp
+ExecStart=/home/pi/dji-pocket-3-rasp/pi/video/capture_ndi.sh
+Restart=on-failure
+RestartSec=2
+# Env overrides (CAMERA_DEVICE, WIDTH, HEIGHT, FPS, NDI_NAME) — copy this
+# unit to /etc/systemd/system/dji-ndi-capture.service.d/override.conf via
+# `systemctl edit dji-ndi-capture.service` rather than editing this file,
+# so `install.sh` can be re-run without clobbering local tuning.
+
+[Install]
+WantedBy=multi-user.target

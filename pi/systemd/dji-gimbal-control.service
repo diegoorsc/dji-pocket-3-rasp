@@ -1,0 +1,19 @@
+[Unit]
+Description=DJI Osmo Pocket 3 gimbal control server (Phase 5-6)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/dji-pocket-3-rasp
+# --mock until Phase 4 confirms the real transport and usb_driver.py is
+# filled in — switch to --usb-host/--usb-port (or drop --mock once
+# usb_driver.py has real defaults) via `systemctl edit`, same pattern as
+# dji-ndi-capture.service.
+ExecStart=/usr/bin/python3 -m pi.control.server --mock
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
